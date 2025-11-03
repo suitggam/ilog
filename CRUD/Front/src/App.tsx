@@ -1,25 +1,15 @@
-import { useState } from 'react'
-import './App.css'
+// App.tsx
+import { BrowserRouter } from 'react-router-dom';
+import Router from './pages/Router';  
+import Navbar from './components/layout/Navbar';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
   return (
-    <>
-      <div>
-        <h1>CRUD Frontend</h1>
-        <div className="card">
-          <button onClick={() => setCount((count) => count + 1)}>
-            count is {count}
-          </button>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-        </div>
-      </div>
-    </>
-  )
-}
+    <BrowserRouter>
+      <Navbar />
+      <Router />
+    </BrowserRouter>
+  );
+};
 
-export default App
-
+export default App;
