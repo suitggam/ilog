@@ -1,4 +1,4 @@
-package I-Log.back;
+package ilog.back;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,4 +11,3 @@ public class BackApplication {
     }
 
 }
-
