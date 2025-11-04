@@ -7,7 +7,7 @@ const Navbar = () => {
   const isActive = (path: string) => location.pathname === path;
   
   return (
-    <nav className="bg-gradient-to-r from-amber-50 to-orange-50 border-b-2 border-amber-300 shadow-md">
+    <nav className="bg-gradient-to-r from-amber-50 to-orange-50 border-b-2 border-amber-300">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-center items-center h-20">
           {/* 메뉴 영역 */}
