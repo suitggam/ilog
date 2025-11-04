@@ -1,12 +1,11 @@
 package com.ssafy.auth.infrastructure.persistence.jpa.repository;
 
 import com.ssafy.auth.domain.model.aggregate.User;
-import com.ssafy.auth.domain.model.vo.Email;
+import com.ssafy.auth.domain.model.enums.Provider;
 import com.ssafy.auth.domain.repository.UserRepository;
 import com.ssafy.auth.infrastructure.persistence.jpa.entity.UserEntity;
 import com.ssafy.auth.infrastructure.persistence.jpa.mapper.UserEntityMapper;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Optional;
@@ -28,14 +27,14 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public Optional<User> findByEmail(String email) {
-        return userJpaRepository.findByEmail(email)
+    public Optional<User> findByProviderAndProviderId(String provider, String providerId) {
+        return userJpaRepository.findByProviderAndProviderId(Provider.fromString(provider), providerId)
                 .map(userEntityMapper::toDomain);
     }
 
     @Override
-    public boolean existsByEmail(String email) {
-        return userJpaRepository.existsByEmail(email);
+    public boolean existsByProviderAndProviderId(String provider, String providerId) {
+        return userJpaRepository.existsByProviderAndProviderId(Provider.fromString(provider), providerId);
     }
 
     @Override

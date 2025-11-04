@@ -38,7 +38,7 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
         String name = oAuth2Attribute.getName();
         String picture = oAuth2Attribute.getPicture();
 
-        Optional<User> existingUser = userRepository.findByEmail(email);
+        Optional<User> existingUser = userRepository.findByProviderAndProviderId(provider, providerId);
         User user;
 
         if (existingUser.isPresent()) {
