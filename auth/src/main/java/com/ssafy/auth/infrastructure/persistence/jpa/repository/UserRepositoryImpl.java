@@ -1,0 +1,46 @@
+package com.ssafy.auth.infrastructure.persistence.jpa.repository;
+
+import com.ssafy.auth.domain.model.aggregate.User;
+import com.ssafy.auth.domain.model.vo.Email;
+import com.ssafy.auth.domain.repository.UserRepository;
+import com.ssafy.auth.infrastructure.persistence.jpa.entity.UserEntity;
+import com.ssafy.auth.infrastructure.persistence.jpa.mapper.UserEntityMapper;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+import java.util.Optional;
+
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class UserRepositoryImpl implements UserRepository {
+
+    private final UserJpaRepository userJpaRepository;
+    private final UserEntityMapper userEntityMapper;
+
+    @Override
+    public User save(User user) {
+        UserEntity userEntity = userEntityMapper.toEntity(user);
+        UserEntity savedEntity = userJpaRepository.save(userEntity);
+        return userEntityMapper.toDomain(savedEntity);
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return userJpaRepository.findByEmail(email)
+                .map(userEntityMapper::toDomain);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return userJpaRepository.existsByEmail(email);
+    }
+
+    @Override
+    public Optional<User> findById(long id) {
+        return userJpaRepository.findById(id)
+                .map(userEntityMapper::toDomain);
+    }
+}

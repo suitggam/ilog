@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-ms
+  datasource:
+    url: jdbc:postgresql://database:5000/auth_db?currentSchema=auth_schema
+    username: auth_ms_user
+    password: auth_ms
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    consumer:
+      bootstrap-servers: kafka:9090
+      group-id: user-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*" # 개발 시에는 "*"로 해도 괜찮음
+  security:
+    oauth2:
+      client:
+        registration:
+          google: # 'google'은 임의의 ID가 아닌, 스프링 시큐리티가 인식하는 Provider ID입니다.
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
+            # redirect-uri는 생략해도 되지만, 명시하는 것이 좋습니다.
+            # {baseUrl}은 현재 서버의 주소를 의미합니다. (예: http://localhost:8080)
+            redirect-uri: "{baseUrl}/login/oauth2/code/google"
+
+jwt:
+  ecc-private-key: ${JWT_ECC_PRIVATE_KEY}
+  ecc-public-key: ${JWT_ECC_PUBLIC_KEY}
+  access-token-validity-in-seconds: 900 # 15분
+  refresh-token-validity-in-seconds: 604800 # 7일
+
+domain:
+  url: ${DOMAIN_URL}

@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build:
+      context: ./my-msa-frontend
+      dockerfile: Dockerfile
+    user: root
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./my-msa-frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    command: sh -c "yarn install && yarn dev"

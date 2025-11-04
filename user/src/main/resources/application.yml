@@ -1,0 +1,20 @@
+server:
+  port: 8082 # Auth MS(8081), Gateway(8000)와 겹치지 않게 설정
+
+spring:
+  application:
+    name: user-ms
+  datasource:
+    url: jdbc:postgresql://database:5000/postgre_db?currentSchema=user_schema
+    username: user_ms_user
+    password: user_ms
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    producer:
+      bootstrap-servers: kafka:9090
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
