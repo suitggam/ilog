@@ -1,0 +1,33 @@
+# Global / server settings (modern keys only)
+
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# HLS server
+hls: yes
+hlsAddress: :__HLS_PORT__
+hlsVariant: mpegts
+hlsSegmentDuration: 4s
+hlsSegmentCount: 55
+hlsPartDuration: 1s
+hlsAllowOrigin: "__PUBLIC_HOSTNAME__"
+
+# WebRTC server
+webrtc: yes
+webrtcAddress: :__WEBRTC_PORT__
+webrtcEncryption: no
+webrtcAdditionalHosts: []
+
+# Defaults for all paths
+pathDefaults:
+  useAbsoluteTimestamp: true
+  sourceOnDemand: yes
+  sourceOnDemandStartTimeout: 10s
+  sourceOnDemandCloseAfter: 10s
+  rtspTransport: tcp
+
+# Single path; set by env
+paths:
+  __STREAM_NAME__:
+    source: __RTSP_URL__
+

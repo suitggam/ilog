@@ -1,0 +1,35 @@
+version: "3.8"
+
+# Template for server-side deployment.
+# - Builds gateway image from parent Dockerfile
+# - Runs nginx reverse proxy that exposes only 80 (add TLS later)
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: gateway
+    env_file:
+      - ../.env
+    networks:
+      - internal
+    # Do NOT publish ports; nginx proxies inbound traffic.
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    container_name: gateway-nginx
+    depends_on:
+      - gateway
+    ports:
+      - "80:80"
+      # - "443:443" # enable and provide certs for TLS
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
