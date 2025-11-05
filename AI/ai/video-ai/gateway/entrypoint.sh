@@ -4,7 +4,7 @@ set -e
 # Defaults
 : "${HLS_PORT:=8888}"
 : "${WEBRTC_PORT:=8889}"
-: "${PUBLIC_HOSTNAME:=*}"
+: "${PUBLIC_HOSTNAME:=localhost}"
 
 require() {
   name="$1"
@@ -31,6 +31,5 @@ sed \
 
 echo "[entrypoint] generated /mediamtx.yml"
 
-# Exec MediaMTX in foreground
-exec /mediamtx -config /mediamtx.yml
-
+# Exec MediaMTX in foreground (v1.15+ expects config path as arg)
+exec /mediamtx /mediamtx.yml
